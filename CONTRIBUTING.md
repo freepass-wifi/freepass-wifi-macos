@@ -1,6 +1,6 @@
 # 기여 안내
 
-freepass-wifi에 관심을 가져 주셔서 감사합니다. 참여하시는 모든 분은 [행동 강령](https://github.com/freepass-wifi/.github/blob/main/CODE_OF_CONDUCT.md)을 지켜 주세요.
+freepass-wifi의 macOS 판에 관심을 가져 주셔서 감사합니다. 모든 운영체제 판이 함께 지키는 규칙은 [freepass-wifi의 기여 안내](https://github.com/freepass-wifi/freepass-wifi/blob/main/CONTRIBUTING.md)에 있습니다. 참여하시는 모든 분은 [행동 강령](https://github.com/freepass-wifi/.github/blob/main/CODE_OF_CONDUCT.md)을 지켜 주세요.
 
 ## 이슈와 pull request
 
@@ -17,7 +17,6 @@ freepass-wifi에 관심을 가져 주셔서 감사합니다. 참여하시는 모
 ```
 swiftc -O -swift-version 5 -module-name FreepassWifi -o "$TMPDIR/freepass-wifi" Sources/freepass-wifi.swift
 "$TMPDIR/freepass-wifi" --help
-ruby -c Formula/freepass-wifi.rb
 ```
 
 테스트는 따로 없습니다. 인증 과정은 매장에서만 확인할 수 있습니다.
@@ -30,5 +29,5 @@ ruby -c Formula/freepass-wifi.rb
 - 연결 단계가 `ThirdPartyApp`일 때만 동작합니다. 그것만으로 등록한 SSID에서만 동작하게 됩니다.
 - 인증 페이지의 정해진 흐름에 필요한 것만 다룹니다. 범용 URL·HTTP 기능은 넣지 않습니다.
 - 분류(enum case, 오류 종류, 결과)는 처리가 달라지는 곳에만 추가합니다.
-- 출력은 상태, 결과, 오류를 알리는 영어 시스템 메시지만 씁니다. `on`, `off`, `status`는 바뀐 상태를 출력하고, 실패는 stderr에 `error: ...`로 출력합니다. 설명과 약관은 README에 둡니다.
+- 출력은 상태, 결과, 오류를 알리는 영어 시스템 메시지만 씁니다. `on`, `off`, `status`는 바뀐 상태를 출력하고, 실패는 stderr에 `error: ...`로 출력합니다. 설명과 약관은 [freepass-wifi](https://github.com/freepass-wifi/freepass-wifi)의 README에 둡니다.
 - 로그에 남기는 URL에서는 `ID`, `ip`, `mac`, `ap_mac` 값을 가립니다.

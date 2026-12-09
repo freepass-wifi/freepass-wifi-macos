@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to release, e.g. v0.1.1
+        description: Existing tag to release, e.g. v0.2.0
         required: true
 
 permissions:
@@ -37,7 +37,22 @@ jobs:
         with:
           name: notes
           path: notes.md
+      - id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.TAP_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TAP_APP_PRIVATE_KEY }}
+          owner: freepass-wifi
+          repositories: freepass-wifi
+          permission-contents: write
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.TAP }}
+          ref: main
+          token: ${{ steps.token.outputs.token }}
+          path: tap
       - id: push
+        working-directory: tap
         run: |
           url="https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${TAG}.tar.gz"
           sha=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
@@ -45,7 +60,7 @@ jobs:
           if ! git diff --quiet; then
             git config user.name github-actions
             git config user.email github-actions@users.noreply.github.com
-            git commit -am "Point the formula at ${TAG}"
+            git commit -am "Point the formula at freepass-wifi-macos ${TAG}"
             git push origin HEAD:main
           fi
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -59,6 +74,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          repository: ${{ env.TAP }}
           ref: ${{ needs.formula.outputs.commit }}
       - run: |
           taps="$(brew --repository)/Library/Taps/freepass-wifi"
@@ -79,15 +95,26 @@ jobs:
     needs: [formula, bottle]
     runs-on: macos-15
     steps:
+      - id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.TAP_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TAP_APP_PRIVATE_KEY }}
+          owner: freepass-wifi
+          repositories: freepass-wifi
+          permission-contents: write
       - uses: actions/checkout@v7
         with:
+          repository: ${{ env.TAP }}
           ref: main
+          token: ${{ steps.token.outputs.token }}
       - uses: actions/download-artifact@v8
         with:
           path: ${{ runner.temp }}/bottles
           merge-multiple: true
       - env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           BOTTLES: ${{ runner.temp }}/bottles
         run: |
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$BOTTLES/notes.md"
@@ -99,5 +126,5 @@ jobs:
           brew bottle --merge --write --no-commit "$BOTTLES"/*.bottle.json
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git commit -am "Add ${TAG} bottles"
+          git commit -am "Add freepass-wifi-macos ${TAG} bottles"
           git push origin HEAD:main
