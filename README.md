@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/freepass-wifi/freepass-wifi/raw/main/docs/banner.png" alt="freepass-wifi"></p>
+<p align="center"><img src="https://github.com/freepass-wifi/brand/raw/main/banner/freepass-wifi-banner.png" alt="freepass-wifi"></p>
 
 [freepass-wifi](https://github.com/freepass-wifi/freepass-wifi)의 macOS 판입니다. 설치 방법과 동의 내용은 그곳에 있습니다.
 
